@@ -91,6 +91,15 @@
   };
   environment.variables.SSH_ASKPASS_REQUIRE = "prefer";
 
+  # Hardware security key (FIDO2/U2F) support for PAM auth (login, sudo, lock screen)
+  security.pam.u2f = {
+    enable = true;
+    control = "sufficient"; # Allows hardware key alone, or combine with unix auth per your PAM preference
+    settings = {
+      cue = true;
+      userpresence = true;
+    };
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
 
@@ -108,6 +117,8 @@
     git
     wget
     tree
+    wl-clipboard
+    pam_u2f
 
     # Core extraction utilities for Mason
     unzip

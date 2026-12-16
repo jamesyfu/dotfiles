@@ -119,6 +119,7 @@
     tree
     wl-clipboard
     pam_u2f
+    efibootmgr
 
     # Core extraction utilities for Mason
     unzip
